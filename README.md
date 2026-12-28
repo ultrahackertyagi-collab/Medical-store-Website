@@ -82,6 +82,23 @@ Name, Salt, Brand, Company, Pack, Category, MRP, Sell, Trade, Qty, Stock, Rx, Sc
 - `Rx`: `yes`/`no` (prescription required), `Schedule`: e.g. `H` / `H1`
 - Sample CSV: `data/stock.sample.csv` — start from it
 
+## Admin panel — update without touching code (`admin.html`)
+
+Open `admin.html` (on your local server or live site) and log in with the PIN —
+default **`1234`** (change it after first login):
+
+- **Medicines tab** — add / edit / delete rows in a table, change price, quantity,
+  stock status, category; filter & search; **Import CSV** from billing software;
+  **Download stock.json** to publish, **Download CSV** for backup
+- **Store Details tab** — edit store name, contact, license, pharmacist, hours,
+  grievance text; **Download config.js** to publish
+- **Change PIN** — set a new 4–8 digit PIN (stored only as a hash in config.js)
+
+> The panel edits data **on your device only** — after changes, download the file
+> and replace `data/stock.json` (or `config.js`) in the website folder/repository to
+> publish. The PIN only keeps casual visitors out (it lives in the page source);
+> it is not bank-grade security.
+
 ## 4) Hospital pharmacy — price transparency
 
 Set `showPriceTransparency: true` in `config.js` — a separate

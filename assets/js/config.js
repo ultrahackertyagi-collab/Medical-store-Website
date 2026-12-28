@@ -49,5 +49,10 @@ window.STORE_CONFIG = {
   // a separate "Purchase Price vs Selling Price" section will appear.
   showPriceTransparency: false,
 
-  stockFile: "data/stock.json"   // Weekly stock update file
+  stockFile: "data/stock.json",   // Weekly stock update file
+
+  // Admin panel (admin.html) — SHA-256 hash of the login PIN.
+  // Default PIN: 1234  (change it: login to admin panel → Store Details →
+  // "Change PIN" → download the new config.js)
+  adminPinHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
 };
