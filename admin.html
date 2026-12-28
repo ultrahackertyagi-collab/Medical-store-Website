@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Agra Medical Store</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="assets/css/admin.css?v=1">
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="assets/js/admin.js?v=1" defer></script>
+</head>
+<body class="admin-body">
+
+  <!-- ============ LOGIN ============ -->
+  <div class="login-wrap" id="login-view">
+    <form class="card login-card" id="login-form">
+      <img src="assets/img/logo.svg?v=2" alt="" width="52" height="52">
+      <h1>Store Admin</h1>
+      <p class="muted">Agra Medical Store — manage stock &amp; store details</p>
+      <label class="field">
+        <span>PIN</span>
+        <input type="password" id="pin-input" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" required>
+      </label>
+      <p class="login-error" id="login-error" hidden>Wrong PIN. Please try again.</p>
+      <button type="submit" class="btn btn-block">Login</button>
+      <p class="fine-print">Default PIN: <strong>1234</strong> (change it after first login)</p>
+    </form>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="app-view" hidden>
+
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg?v=2" alt="" width="40" height="40">
+          <span class="brand-text"><strong>Store Admin</strong><small>Agra Medical Store</small></span>
+        </a>
+        <div class="admin-header-actions">
+          <a class="btn btn-ghost-dark" href="index.html" target="_blank" rel="noopener">View website ↗</a>
+          <button type="button" class="btn" id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+
+      <div class="save-notice" id="save-notice">
+        <strong>How saving works:</strong> this panel edits data on your device only.
+        After changes, click <strong>Download stock.json</strong> (or config.js) and replace
+        the file <code>data/stock.json</code> in the website folder / repository — then the live
+        site shows the new data.
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" id="tab-medicines" role="tab" aria-selected="true">Medicines</button>
+        <button type="button" class="tab" id="tab-store" role="tab" aria-selected="false">Store Details</button>
+      </div>
+
+      <!-- ---------- MEDICINES TAB ---------- -->
+      <section class="tab-panel" id="panel-medicines" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Medicines</h2>
+            <p class="muted" id="med-counts">…</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn" id="add-row">+ Add medicine</button>
+            <button type="button" class="btn btn-ghost-dark" id="import-csv">Import CSV</button>
+            <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+            <button type="button" class="btn btn-ghost-dark" id="export-csv">Download CSV</button>
+            <button type="button" class="btn" id="export-json">Download stock.json</button>
+            <button type="button" class="btn btn-ghost-dark" id="copy-json">Copy JSON</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="med-filter" placeholder="Filter by name, salt or brand…" autocomplete="off">
+          <select id="med-filter-cat" aria-label="Filter by category"></select>
+        </div>
+
+        <div class="table-wrap admin-table-wrap">
+          <table class="admin-table" id="med-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Salt / Composition</th>
+                <th>Brand</th>
+                <th>Company</th>
+                <th>Pack</th>
+                <th>Category</th>
+                <th>MRP ₹</th>
+                <th>Sell ₹</th>
+                <th>Trade ₹</th>
+                <th>Qty</th>
+                <th>Stock</th>
+                <th>Rx</th>
+                <th>Schedule</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="med-tbody"></tbody>
+          </table>
+        </div>
+        <p class="fine-print">
+          Tip: leaving the <strong>Stock</strong> column as <em>In stock</em> is fine — or set it to
+          Low / Out manually. Downloaded <code>stock.json</code> replaces
+          <code>data/stock.json</code>; keep a CSV backup with Download CSV.
+        </p>
+      </section>
+
+      <!-- ---------- STORE DETAILS TAB ---------- -->
+      <section class="tab-panel" id="panel-store" role="tabpanel" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Store Details</h2>
+            <p class="muted">These values appear across the website</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn" id="export-config">Download config.js</button>
+          </div>
+        </div>
+
+        <div class="form-grid" id="store-form"></div>
+
+        <div class="card pin-card">
+          <h3>Change admin PIN</h3>
+          <p class="muted">Enter a new 4–8 digit PIN. It is stored only as a hash in config.js.</p>
+          <div class="pin-row">
+            <label class="field">
+              <span>New PIN</span>
+              <input type="password" id="new-pin" inputmode="numeric" autocomplete="new-password" placeholder="e.g. 4321">
+            </label>
+            <button type="button" class="btn btn-ghost-dark" id="change-pin">Set new PIN</button>
+          </div>
+          <p class="fine-print" id="pin-msg" hidden></p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

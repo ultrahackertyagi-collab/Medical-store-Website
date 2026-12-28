@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title desc">
+  <title id="title">Store staff photo placeholder</title>
+  <desc id="desc">English placeholder for a medical store staff photo</desc>
+  <rect width="480" height="360" fill="#eaf3ee"/>
+  <circle cx="240" cy="130" r="58" fill="#b9dfc8"/>
+  <path d="M130 300c8-70 48-105 110-105s102 35 110 105" fill="#b9dfc8"/>
+  <text x="240" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#07513a">Store Staff Photo</text>
+</svg>

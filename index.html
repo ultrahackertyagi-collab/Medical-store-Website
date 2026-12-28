@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agra Medical Store — Medicines, Stock, Prices & Contact</title>
+  <meta name="description" content="Agra Medical Store — list of available medicines, prices, drug license details, registered pharmacist, store hours and contact.">
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="icon" href="assets/img/logo.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="assets/js/vendor/qrcode.js?v=2"></script>
+  <script src="assets/js/app.js?v=2" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="notice-bar">
+    <div class="container">
+      Notice: Online stock is indicative only — please call to confirm availability.
+      <strong>Rx medicines are not sold without a prescription.</strong>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/img/logo.svg?v=2" alt="" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <strong id="brand-name">…</strong>
+          <small id="brand-sub">…</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main menu">
+        <a href="#stock">Stock</a>
+        <a href="#pharmacist">Pharmacist</a>
+        <a href="#license">License</a>
+        <a href="#contact">Contact</a>
+        <a href="#qr">QR</a>
+        <a href="#legal">Legal</a>
+      </nav>
+      <a class="btn btn-call" id="header-call" href="tel:">Call now</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="open-badge" id="open-badge">…</span>
+        <h1 id="hero-name"></h1>
+        <p class="tagline" id="hero-tagline"></p>
+        <p class="hero-line" id="hero-address"></p>
+        <p class="hero-line hero-hours" id="hero-hours"></p>
+        <div class="hero-actions">
+          <a class="btn btn-light" id="hero-call" href="tel:">☎ Call now</a>
+          <a class="btn btn-wa" id="hero-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" id="hero-map" href="#" target="_blank" rel="noopener">Directions</a>
+        </div>
+        <ul class="trust-chips" id="trust-chips"></ul>
+      </div>
+    </section>
+
+    <!-- ============ STOCK ============ -->
+    <section class="section" id="stock">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Stock &amp; Prices</p>
+          <h2>Available Medicines</h2>
+          <p class="section-sub" id="stock-meta">…</p>
+        </div>
+
+        <div class="stock-tools">
+          <label class="search-box">
+            <span class="sr-only">Search medicine</span>
+            <input type="search" id="stock-search" placeholder="Search medicine… e.g. Crocin, Paracetamol" autocomplete="off">
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="instock-only">
+            Show in-stock only
+          </label>
+        </div>
+
+        <div class="chips" id="cat-chips"></div>
+        <div class="med-grid" id="med-grid"></div>
+        <p class="empty-msg" id="stock-empty" hidden>No medicines found for this search/filter. Try another category or clear the search.</p>
+
+        <p class="fine-print">
+          Prices shown are selling prices (with MRP). Stock is indicative —
+          <a href="#legal">read the full disclaimer</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PRICE TRANSPARENCY (for hospital pharmacy) ============ -->
+    <section class="section section-alt" id="transparency" hidden>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Price Transparency</p>
+          <h2>Purchase Price vs Selling Price</h2>
+          <p class="section-sub">
+            In the hospital pharmacy, the purchase price (buy price) and selling price
+            are shown openly. Purchase price is an average based on purchase bills.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="price-table" id="price-table">
+            <thead>
+              <tr>
+                <th>Medicine / Pack</th>
+                <th class="num">Purchase Price</th>
+                <th class="num">Selling Price</th>
+                <th class="num">Difference</th>
+              </tr>
+            </thead>
+            <tbody id="price-tbody"></tbody>
+            <tfoot id="price-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHARMACIST ============ -->
+    <section class="section" id="pharmacist">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our Pharmacist</p>
+          <h2>Registered Pharmacist</h2>
+        </div>
+        <div class="pharmacist-card" id="pharmacist-card"></div>
+        <p class="fine-print">As per pharmacy rules, a registered pharmacist is present at the store and verifies every sale.</p>
+      </div>
+    </section>
+
+    <!-- ============ LICENSE ============ -->
+    <section class="section section-alt" id="license">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Legal Details</p>
+          <h2>Drug License &amp; Licensee</h2>
+        </div>
+        <div class="license-grid">
+          <div class="card license-card" id="license-card"></div>
+          <figure class="card license-copy-card">
+            <img src="assets/img/license-placeholder.svg" alt="Copy of the drug license" id="license-img">
+            <figcaption>Copy of the drug license — also available at the store</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2>Contact &amp; Hours</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-cards" id="contact-cards"></div>
+          <div class="card hours-card">
+            <h3>Store Hours</h3>
+            <table class="hours-table" id="hours-table"></table>
+            <p class="emergency" id="emergency-note"></p>
+          </div>
+        </div>
+
+        <div class="card grievance-card" id="grievance-card"></div>
+      </div>
+    </section>
+
+    <!-- ============ QR ============ -->
+    <section class="section section-alt" id="qr">
+      <div class="container qr-wrap">
+        <div class="qr-print-area" id="qr-print-area">
+          <div class="qr-card">
+            <h2>QR Code for the Counter</h2>
+            <div class="qr-box" id="qr-box" role="img" aria-label="QR code of this website"></div>
+            <p class="qr-url" id="qr-url"></p>
+            <p class="qr-hint">Customers can scan this QR code to see the stock and prices on this website directly.</p>
+          </div>
+        </div>
+        <div class="qr-side">
+          <h2>QR Code — your website at the counter</h2>
+          <p>
+            This QR code is generated <strong>automatically</strong> for the current address
+            of this website. When you host the site on your domain, the QR code will
+            automatically become that domain too — nothing else to change.
+          </p>
+          <div class="qr-actions">
+            <button type="button" class="btn" id="qr-print">Print</button>
+            <button type="button" class="btn" id="qr-png">Download PNG</button>
+            <button type="button" class="btn btn-ghost-dark" id="qr-svg">Download SVG</button>
+          </div>
+          <p class="fine-print">
+            Print it and put it on the counter or shop window. PNG for mobile; SVG is
+            better for large prints/boards.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEGAL ============ -->
+    <section class="section" id="legal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Legal</p>
+          <h2>Disclaimer &amp; Privacy</h2>
+        </div>
+
+        <details class="legal">
+          <summary>Disclaimer</summary>
+          <div class="legal-body">
+            <ul>
+              <li>All information on this website is for general information only; it is not a substitute for medical advice or diagnosis.</li>
+              <li>Online stock is <strong>indicative (tentative)</strong> and may differ from actual stock. Please call or WhatsApp to confirm availability before purchasing.</li>
+              <li>All medicines marked <strong>Rx</strong> are dispensed only against a valid prescription. Schedule H/H1 medicines are not sold without a prescription.</li>
+              <li>Prices shown are indicative and may change from time to time; the final price is as per the bill.</li>
+              <li>In an emergency, call 108 ambulance or go to the nearest hospital immediately — do not rely only on online information.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="legal">
+          <summary>Privacy Policy</summary>
+          <div class="legal-body">
+            <ul>
+              <li>This website does not automatically collect any personal data (such as name, phone number, or address); stock information is shown from the store's own data file.</li>
+              <li>When you contact us by call, WhatsApp, or email, your information is used only to serve you (medicine availability, orders, complaint resolution).</li>
+              <li>We do not sell or share your personal information with any third party, except as required by law.</li>
+              <li>We do not use cookies or tracking that personally identify you. (The hosting provider may keep standard server logs.)</li>
+              <li>You may request correction or deletion of your information at any time via the contact details above.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+</body>
+</html>
