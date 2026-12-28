@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" font-family="system-ui, 'Noto Sans Devanagari', sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4faf7"/>
+      <stop offset="1" stop-color="#e3f0ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg2)"/>
+  <rect x="14" y="14" width="572" height="392" rx="14" fill="none" stroke="#0b6e4f" stroke-width="2.5" stroke-dasharray="10 7" opacity=".6"/>
+  <g transform="translate(268 120)" fill="none" stroke="#0b6e4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+    <rect x="12" y="0" width="40" height="50" rx="4"/>
+    <path d="M20 12h24M20 22h24M20 32h16"/>
+  </g>
+  <text x="300" y="238" text-anchor="middle" font-size="24" font-weight="700" fill="#07513a">ड्रग लाइसेंस की स्कैन / फोटो</text>
+  <text x="300" y="272" text-anchor="middle" font-size="18" fill="#55707c">यहाँ लाइसेंस की फोटो लगाएँ</text>
+  <text x="300" y="304" text-anchor="middle" font-size="15" fill="#55707c">साफ़ स्कैन रखें — ग्राहक भी देख सकता है</text>
+</svg>

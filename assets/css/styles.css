@@ -1,0 +1,407 @@
+/* ============================================================
+   आगरा मेडिकल स्टोर — मुख्य स्टाइलशीट (mobile-first)
+   ============================================================ */
+
+:root {
+  --brand: #0b6e4f;
+  --brand-dark: #07513a;
+  --brand-deep: #063e2c;
+  --brand-soft: #e8f4ef;
+  --ink: #14232b;
+  --muted: #55707c;
+  --line: #e2e9e7;
+  --bg: #f4f8f6;
+  --card: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #e6f4ec;
+  --warn: #b45309;
+  --warn-bg: #fdf1de;
+  --bad: #b91c1c;
+  --bad-bg: #fdeaea;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(7, 60, 45, .06), 0 8px 28px -14px rgba(7, 60, 45, .22);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", "Nirmala UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--brand); }
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 8px; top: -48px; z-index: 100;
+  background: var(--ink); color: #fff; padding: 8px 14px;
+  border-radius: 8px; text-decoration: none; transition: top .15s;
+}
+.skip-link:focus { top: 8px; }
+
+/* ---------- सूचना पट्टी ---------- */
+.notice-bar {
+  background: #fff7e8;
+  color: #7a5200;
+  font-size: .85rem;
+  text-align: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0e2c4;
+}
+.notice-bar strong { color: var(--bad); }
+
+/* ---------- हेडर ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 8px rgba(7, 60, 45, .06);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 12px;
+  padding-block: 10px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink); flex-shrink: 0;
+}
+.brand-logo { border-radius: 10px; display: block; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 1.05rem; }
+.brand-text small { color: var(--muted); font-size: .72rem; }
+
+.main-nav {
+  display: flex; gap: 4px;
+  margin-left: auto;
+  overflow-x: auto; scrollbar-width: none;
+}
+.main-nav::-webkit-scrollbar { display: none; }
+.main-nav a {
+  color: var(--ink); text-decoration: none;
+  font-size: .9rem; font-weight: 600;
+  padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+}
+.main-nav a:hover { background: var(--brand-soft); color: var(--brand-dark); }
+
+/* ---------- बटन ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 10px;
+  background: var(--brand); color: #fff;
+  font: inherit; font-weight: 650; font-size: .95rem;
+  padding: 10px 18px; cursor: pointer;
+  text-decoration: none; white-space: nowrap;
+  transition: background .15s, transform .05s;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn:active { transform: translateY(1px); }
+.btn-call { background: var(--brand); padding: 9px 16px; font-size: .9rem; }
+.btn-light { background: #fff; color: var(--brand-dark); }
+.btn-light:hover { background: #eef7f2; }
+.btn-wa { background: #1faa53; }
+.btn-wa:hover { background: #178a42; }
+.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+.btn-ghost-dark { background: transparent; color: var(--brand-dark); border: 1.5px solid var(--brand); }
+.btn-ghost-dark:hover { background: var(--brand-soft); }
+
+/* ---------- हीरो ---------- */
+.hero {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 255, 255, .10), transparent 60%),
+    linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 55%, var(--brand-deep) 100%);
+  color: #fff;
+  padding: 56px 0 64px;
+}
+.hero-inner { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
+.tagline { margin: 0; font-size: 1.05rem; opacity: .92; }
+.hero-line { margin: 0; opacity: .92; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.open-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .25);
+  padding: 6px 14px; border-radius: 999px;
+  font-size: .88rem; font-weight: 650;
+}
+.open-badge .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .25); }
+.open-badge.closed .dot { background: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .25); }
+
+.trust-chips {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.trust-chips li {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px; padding: 6px 12px;
+  font-size: .82rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+/* ---------- सेक्शन ---------- */
+.section { padding: 48px 0; }
+.section-alt { background: #eaf3ee; }
+.section-head { margin-bottom: 22px; max-width: 720px; }
+.eyebrow {
+  margin: 0 0 4px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--brand);
+}
+.section-head h2 { margin: 0 0 6px; font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
+.section-sub { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- स्टॉक टूल्स ---------- */
+.stock-tools {
+  display: flex; gap: 12px; align-items: center;
+  flex-wrap: wrap; margin-bottom: 14px;
+}
+.search-box { position: relative; flex: 1 1 280px; }
+.search-box input {
+  width: 100%; font: inherit; font-size: 1rem;
+  padding: 12px 14px 12px 40px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355707c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center / 18px;
+}
+.search-box input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+
+.switch {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .9rem; font-weight: 600; color: var(--ink);
+  cursor: pointer; user-select: none; white-space: nowrap;
+}
+.switch input { width: 18px; height: 18px; accent-color: var(--brand); }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.chip {
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  font: inherit; font-size: .86rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+}
+.chip:hover { border-color: var(--brand); color: var(--brand-dark); }
+.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* ---------- दवा कार्ड ---------- */
+.med-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+}
+.med-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.med-card.out { opacity: .82; }
+.med-top { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.med-top h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; flex: 1; }
+.med-salt { margin: 0; color: var(--muted); font-size: .85rem; }
+.med-pack { margin: 0; color: var(--muted); font-size: .82rem; }
+
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: .72rem; font-weight: 700; line-height: 1;
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+}
+.badge-rx { background: var(--bad-bg); color: var(--bad); border: 1px solid #f3c2c2; }
+.badge-sched { background: var(--warn-bg); color: var(--warn); border: 1px solid #eed9b0; }
+.badge-cat { background: var(--brand-soft); color: var(--brand-dark); border: 1px solid #cbe5da; }
+
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.price { font-size: 1.35rem; font-weight: 750; color: var(--brand-dark); }
+.mrp { color: var(--muted); font-size: .88rem; text-decoration: line-through; }
+.save { font-size: .78rem; font-weight: 650; color: var(--ok); }
+
+.stock-row { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+.stock-badge { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.stock-in { background: var(--ok-bg); color: var(--ok); }
+.stock-low { background: var(--warn-bg); color: var(--warn); }
+.stock-out { background: var(--bad-bg); color: var(--bad); }
+.qty { font-size: .8rem; color: var(--muted); }
+
+.empty-msg {
+  background: #fff; border: 1px dashed var(--line); border-radius: var(--radius);
+  padding: 28px; text-align: center; color: var(--muted);
+}
+
+.fine-print { color: var(--muted); font-size: .84rem; margin: 18px 0 0; }
+
+/* ---------- पारदर्शिता तालिका ---------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #fff; border: 1px solid var(--line); }
+.price-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+.price-table th, .price-table td { padding: 11px 14px; text-align: left; }
+.price-table thead th { background: var(--brand-dark); color: #fff; font-size: .8rem; letter-spacing: .03em; white-space: nowrap; }
+.price-table tbody tr:nth-child(even) { background: #f6faf8; }
+.price-table tbody tr:hover { background: var(--brand-soft); }
+.price-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-table tfoot td { font-weight: 700; border-top: 2px solid var(--line); }
+
+/* ---------- फार्मासिस्ट ---------- */
+.pharmacist-card {
+  display: flex; flex-wrap: wrap; gap: 22px; align-items: center;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 22px;
+}
+.pharmacist-photo {
+  width: 150px; height: 170px; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: #eef4f1; flex-shrink: 0;
+}
+.pharmacist-info { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
+.pharmacist-info h3 { margin: 0; font-size: 1.25rem; color: var(--brand-dark); }
+.info-row { display: flex; gap: 10px; align-items: flex-start; font-size: .93rem; }
+.info-row svg { flex-shrink: 0; margin-top: 3px; color: var(--brand); }
+.info-row .lbl { color: var(--muted); }
+
+/* ---------- लाइसेंस ---------- */
+.license-grid { display: grid; gap: 16px; grid-template-columns: 1.2fr .8fr; }
+.license-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.license-card h3 { margin: 0; font-size: 1.1rem; color: var(--brand-dark); }
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: .94rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-weight: 600; }
+.license-copy-card { margin: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.license-copy-card img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+.license-copy-card figcaption { font-size: .82rem; color: var(--muted); text-align: center; }
+
+/* ---------- संपर्क ---------- */
+.contact-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 16px; }
+.contact-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.contact-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  text-decoration: none; color: var(--ink);
+}
+a.contact-card:hover { border-color: var(--brand); }
+.contact-card .ico { color: var(--brand); }
+.contact-card .lbl { font-size: .8rem; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.contact-card .val { font-weight: 650; font-size: .96rem; word-break: break-word; }
+.contact-card .sub { font-size: .82rem; color: var(--muted); }
+
+.hours-card { padding: 20px 22px; }
+.hours-card h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--brand-dark); }
+.hours-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.hours-table td { padding: 8px 4px; border-bottom: 1px dashed var(--line); }
+.hours-table tr:last-child td { border-bottom: 0; }
+.hours-table td:last-child { text-align: right; font-weight: 600; }
+.hours-table tr.today td { color: var(--brand-dark); font-weight: 700; }
+.emergency {
+  margin: 14px 0 0; padding: 12px 14px; border-radius: 10px;
+  background: var(--bad-bg); color: var(--bad); font-size: .9rem; font-weight: 600;
+}
+
+.grievance-card { padding: 20px 22px; }
+.grievance-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--brand-dark); }
+.grievance-card p { margin: 6px 0; font-size: .93rem; }
+
+/* ---------- QR ---------- */
+.qr-wrap { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: center; }
+.qr-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 28px 22px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.qr-card h2 { margin: 0; font-size: 1.2rem; color: var(--brand-dark); }
+.qr-box { width: min(260px, 72vw); }
+.qr-box svg { width: 100%; height: auto; display: block; }
+.qr-url { margin: 0; font-size: .82rem; color: var(--muted); word-break: break-all; }
+.qr-hint { margin: 0; font-size: .9rem; color: var(--muted); max-width: 340px; }
+.qr-side { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.qr-side h2 { margin: 0; font-size: 1.35rem; }
+.qr-side p { margin: 0; color: var(--ink); }
+.qr-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- कानूनी ---------- */
+.legal {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+}
+.legal summary {
+  cursor: pointer; padding: 16px 20px; font-weight: 700; font-size: 1.02rem;
+  color: var(--brand-dark); list-style-position: inside;
+}
+.legal summary:hover { background: var(--brand-soft); }
+.legal[open] summary { border-bottom: 1px solid var(--line); }
+.legal-body { padding: 14px 22px 18px; }
+.legal-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.legal-body li { font-size: .93rem; }
+
+/* ---------- फुटर ---------- */
+.site-footer {
+  background: var(--brand-deep); color: #d9ece4;
+  padding: 34px 0 22px; font-size: .88rem;
+}
+.footer-grid { display: grid; gap: 20px; grid-template-columns: 1fr; margin-bottom: 18px; }
+.site-footer h3 { margin: 0 0 8px; font-size: 1rem; color: #fff; }
+.site-footer p { margin: 4px 0; }
+.site-footer a { color: #bfe3d2; }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  padding-top: 14px; text-align: center; color: #a9c9bb; font-size: .8rem;
+}
+
+/* ---------- मोबाइल एक्शन बार ---------- */
+@media (max-width: 700px) {
+  .brand-text small { display: none; }
+  .main-nav { order: 3; width: 100%; margin-left: 0; }
+  .header-inner { flex-wrap: wrap; }
+  .btn-call { margin-left: auto; }
+  .hero { padding: 40px 0 48px; }
+  .license-grid { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; gap: 0; }
+  .kv dd { margin-bottom: 6px; }
+  .pharmacist-photo { width: 120px; height: 140px; }
+}
+
+/* ---------- बड़ी स्क्रीन ---------- */
+@media (min-width: 900px) {
+  .qr-wrap { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+}
+
+/* ---------- प्रिंट (केवल QR कार्ड) ---------- */
+@media print {
+  body { background: #fff; }
+  body * { visibility: hidden; }
+  #qr-print-area, #qr-print-area * { visibility: visible; }
+  #qr-print-area {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qr-card { box-shadow: none; border: 2px solid #000; }
+  .notice-bar, .site-header, .hero, .site-footer, .qr-side { display: none !important; }
+}

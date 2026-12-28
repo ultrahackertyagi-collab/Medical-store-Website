@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>आगरा मेडिकल स्टोर — दवाइयाँ, स्टॉक, मूल्य और संपर्क</title>
+  <meta name="description" content="आगरा मेडिकल स्टोर — उपलब्ध दवाइयों की सूची, मूल्य, ड्रग लाइसेंस विवरण, रजिस्टर्ड फार्मासिस्ट, दुकान का समय और संपर्क।">
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+
+  <div class="notice-bar">
+    <div class="container">
+      सूचना: ऑनलाइन स्टॉक केवल संकेत के लिए है — उपलब्धता की पुष्टि के लिए कॉल करें।
+      <strong>Rx दवाएँ प्रिस्क्रिप्शन के बिना नहीं दी जाएँगी।</strong>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/img/logo.svg" alt="" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <strong id="brand-name">…</strong>
+          <small id="brand-sub">…</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="मुख्य मेनू">
+        <a href="#stock">स्टॉक</a>
+        <a href="#pharmacist">फार्मासिस्ट</a>
+        <a href="#license">लाइसेंस</a>
+        <a href="#contact">संपर्क</a>
+        <a href="#qr">QR</a>
+        <a href="#legal">नियम</a>
+      </nav>
+      <a class="btn btn-call" id="header-call" href="tel:">कॉल करें</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="open-badge" id="open-badge">…</span>
+        <h1 id="hero-name"></h1>
+        <p class="tagline" id="hero-tagline"></p>
+        <p class="hero-line" id="hero-address"></p>
+        <p class="hero-line hero-hours" id="hero-hours"></p>
+        <div class="hero-actions">
+          <a class="btn btn-light" id="hero-call" href="tel:">☎ कॉल करें</a>
+          <a class="btn btn-wa" id="hero-wa" href="#" target="_blank" rel="noopener">व्हाट्सऐप करें</a>
+          <a class="btn btn-ghost" id="hero-map" href="#" target="_blank" rel="noopener">दिशा-निर्देश</a>
+        </div>
+        <ul class="trust-chips" id="trust-chips"></ul>
+      </div>
+    </section>
+
+    <!-- ============ STOCK ============ -->
+    <section class="section" id="stock">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">स्टॉक और दाम</p>
+          <h2>उपलब्ध दवाइयाँ</h2>
+          <p class="section-sub" id="stock-meta">…</p>
+        </div>
+
+        <div class="stock-tools">
+          <label class="search-box">
+            <span class="sr-only">दवा खोजें</span>
+            <input type="search" id="stock-search" placeholder="दवा खोजें… जैसे Crocin, Paracetamol" autocomplete="off">
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="instock-only">
+            केवल उपलब्ध दिखाएँ
+          </label>
+        </div>
+
+        <div class="chips" id="cat-chips"></div>
+        <div class="med-grid" id="med-grid"></div>
+        <p class="empty-msg" id="stock-empty" hidden>इस खोज/फ़िल्टर में कोई दवा नहीं मिली। अन्य श्रेणी आज़माएँ या स्पष्ट करें।</p>
+
+        <p class="fine-print">
+          ₹ में मूल्य विक्रय मूल्य है (MRP के साथ)। स्टॉक सांकेतिक है —
+          <a href="#legal">पूरा अस्वीकरण पढ़ें</a>।
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PRICE TRANSPARENCY (हस्पताल फार्मेसी के लिए) ============ -->
+    <section class="section section-alt" id="transparency" hidden>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">मूल्य पारदर्शिता</p>
+          <h2>क्रय मूल्य एवं विक्रय मूल्य</h2>
+          <p class="section-sub">
+            हस्पताल फार्मेसी में दवाओं का क्रय मूल्य (खरीद मूल्य) और विक्रय मूल्य (बिक्री मूल्य) खुलकर दिखाया जाता है।
+            क्रय मूल्य खरीद बिल के औसत पर आधारित है।
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="price-table" id="price-table">
+            <thead>
+              <tr>
+                <th>दवा / पैक</th>
+                <th class="num">क्रय मूल्य</th>
+                <th class="num">विक्रय मूल्य</th>
+                <th class="num">अंतर</th>
+              </tr>
+            </thead>
+            <tbody id="price-tbody"></tbody>
+            <tfoot id="price-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHARMACIST ============ -->
+    <section class="section" id="pharmacist">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ज़िम्मेदारी</p>
+          <h2>रजिस्टर्ड फार्मासिस्ट</h2>
+        </div>
+        <div class="pharmacist-card" id="pharmacist-card"></div>
+        <p class="fine-print">फार्मेसी नियमों के अनुसार रजिस्टर्ड फार्मासिस्ट दुकान में उपस्थित रहता है और हर बिक्री की जाँच करता है।</p>
+      </div>
+    </section>
+
+    <!-- ============ LICENSE ============ -->
+    <section class="section section-alt" id="license">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">कानूनी विवरण</p>
+          <h2>ड्रग लाइसेंस और लाइसेंसधारी</h2>
+        </div>
+        <div class="license-grid">
+          <div class="card license-card" id="license-card"></div>
+          <figure class="card license-copy-card">
+            <img src="assets/img/license-placeholder.svg" alt="ड्रग लाइसेंस की प्रति" id="license-img">
+            <figcaption>ड्रग लाइसेंस की प्रति — दुकान पर भी देखी जा सकती है</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">संपर्क</p>
+          <h2>संपर्क और समय</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-cards" id="contact-cards"></div>
+          <div class="card hours-card">
+            <h3>दुकान का समय</h3>
+            <table class="hours-table" id="hours-table"></table>
+            <p class="emergency" id="emergency-note"></p>
+          </div>
+        </div>
+
+        <div class="card grievance-card" id="grievance-card"></div>
+      </div>
+    </section>
+
+    <!-- ============ QR ============ -->
+    <section class="section section-alt" id="qr">
+      <div class="container qr-wrap">
+        <div class="qr-print-area" id="qr-print-area">
+          <div class="qr-card">
+            <h2>काउंटर पर लगाने के लिए QR कोड</h2>
+            <div class="qr-box" id="qr-box" role="img" aria-label="इस वेबसाइट का QR कोड"></div>
+            <p class="qr-url" id="qr-url"></p>
+            <p class="qr-hint">ग्राहक इस QR को स्कैन करके सीधे इस वेबसाइट का स्टॉक और दाम देख सकता है।</p>
+          </div>
+        </div>
+        <div class="qr-side">
+          <h2>QR कोड — आपकी वेबसाइट, काउंटर पर</h2>
+          <p>
+            यह QR कोड <strong>स्वतः</strong> इस वेबसाइट के मौजूदा पते का बनता है।
+            जब आप साइट अपने डोमेन पर लगाएँगे, तो QR भी अपने-आप उसी डोमेन का बन जाएगा —
+            कुछ और बदलने की ज़रूरत नहीं।
+          </p>
+          <div class="qr-actions">
+            <button type="button" class="btn" id="qr-print">प्रिंट करें</button>
+            <button type="button" class="btn" id="qr-png">PNG डाउनलोड</button>
+            <button type="button" class="btn btn-ghost-dark" id="qr-svg">SVG डाउनलोड</button>
+          </div>
+          <p class="fine-print">
+            प्रिंट करके इसे काउंटर/दुकान की खिड़की पर लगा दें। PNG मोबाइल के लिए, SVG बड़े प्रिंट/बोर्ड के लिए बेहतर है।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEGAL ============ -->
+    <section class="section" id="legal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">कानूनी</p>
+          <h2>अस्वीकरण और गोपनीयता</h2>
+        </div>
+
+        <details class="legal">
+          <summary>अस्वीकरण (Disclaimer)</summary>
+          <div class="legal-body">
+            <ul>
+              <li>इस वेबसाइट पर दी गई सभी जानकारी केवल सामान्य सूचना के लिए है; यह किसी भी चिकित्सा सलाह या निदान का विकल्प नहीं है।</li>
+              <li>ऑनलाइन स्टॉक <strong>सांकेतिक (tentative)</strong> है और वास्तविक स्टॉक से भिन्न हो सकता है। कृपया दवा मंगवाने/खरीदने से पहले कॉल या व्हाट्सऐप करके उपलब्धता की पुष्टि करें।</li>
+              <li><strong>Rx</strong> चिह्न वाली सभी दवाइयाँ केवल वैध प्रिस्क्रिप्शन के साथ दी जाएँगी। Schedule H/H1 दवाएँ प्रिस्क्रिप्शन के बिना नहीं बेची जाएँगी।</li>
+              <li>दिखाए गए मूल्य सांकेतिक हैं और समय-समय पर बदल सकते हैं; अंतिम मूल्य बिल के अनुसार होगा।</li>
+              <li>आपातकालीन स्थिति में तुरंत 108 एम्बुलेंस पर कॉल करें या नज़दीकी अस्पताल जाएँ — केवल ऑनलाइन जानकारी पर निर्भर न रहें।</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="legal">
+          <summary>गोपनीयता नीति (Privacy Policy)</summary>
+          <div class="legal-body">
+            <ul>
+              <li>यह वेबसाइट स्वचालित रूप से कोई व्यक्तिगत डेटा (जैसे नाम, फ़ोन नंबर, पता) एकत्र नहीं करती; स्टॉक की जानकारी दुकान की अपनी डेटा फ़ाइल से दिखाई जाती है।</li>
+              <li>जब आप हमें कॉल, व्हाट्सऐप या ईमेल के माध्यम से संपर्क करते हैं, तो आपकी जानकारी का उपयोग केवल आपकी सेवा (दवा की उपलब्धता, ऑर्डर, शिकायत का निपटान) के लिए किया जाता है।</li>
+              <li>हम आपकी व्यक्तिगत जानकारी किसी तीसरे पक्ष को नहीं बेचते और साझा नहीं करते, कानून द्वारा आवश्यक होने के अलावा।</li>
+              <li>हम व्यक्तिगत पहचान की पुष्टि करने वाली कुकीज़ या ट्रैकिंग का उपयोग नहीं करते। (होस्टिंग प्रदाता सामान्य सर्वर लॉग रख सकता है।)</li>
+              <li>आप अपनी जानकारी में सुधार या हटाने के लिए ऊपर दिए संपर्क विवरण से कभी भी अनुरोध कर सकते हैं।</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+</body>
+</html>
