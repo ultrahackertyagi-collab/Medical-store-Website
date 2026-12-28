@@ -3,7 +3,7 @@
    Agra Medical Store — ADMIN PANEL (PHP + MySQL)
    Manage every detail: medicines, store info, hours, legal texts, PIN.
    ===================================================================== */
-require __DIR__ . '/config.php';
+require dirname(__DIR__) . '/private_files/config.php';
 require __DIR__ . '/lib/functions.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();

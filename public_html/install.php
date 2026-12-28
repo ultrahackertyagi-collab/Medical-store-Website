@@ -4,7 +4,7 @@
    Creates the database tables and loads the sample data (if empty).
    IMPORTANT: delete this file after installation.
    ===================================================================== */
-require __DIR__ . '/config.php';
+require dirname(__DIR__) . '/private_files/config.php';
 require __DIR__ . '/lib/functions.php';
 
 $phpOk = version_compare(PHP_VERSION, '7.4.0', '>=');

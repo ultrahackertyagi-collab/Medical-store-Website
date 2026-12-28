@@ -2,7 +2,7 @@
 /* =====================================================================
    Agra Medical Store — public homepage (data comes from MySQL)
    ===================================================================== */
-require __DIR__ . '/config.php';
+require dirname(__DIR__) . '/private_files/config.php';
 require __DIR__ . '/lib/functions.php';
 
 $pdo = ms_db();

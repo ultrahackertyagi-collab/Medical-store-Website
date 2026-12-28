@@ -1,10 +1,15 @@
 # Agra Medical Store — PHP + MySQL Website
 
-A mobile-friendly medical store website for hosting on **cPanel** with **PHP pages and a MySQL database**. The production version is in **`php-site/`**.
+A mobile-friendly medical store website for hosting on **cPanel** with **PHP pages and a MySQL database**.
+
+The project is organized into two folders:
+
+- **`public_html/`** — public website files: PHP pages, assets, and the admin page.
+- **`private_files/`** — non-public files: database configuration, local overrides, schema, local database, and backups.
 
 It includes store and drug-license details, registered pharmacist information, weekly medicine stock and prices, hospital-pharmacy price transparency, contact/grievance details, opening hours, legal text, and a printable counter QR code.
 
-> The older static files and `admin.html` are only a preview/reference. Do **not** use the browser-only admin panel for the cPanel website. Use `php-site/admin.php`.
+> The older static files and `admin.html` are only a preview/reference. Do **not** use the browser-only admin panel for the cPanel website. Use `public_html/admin.php`.
 
 ---
 
@@ -23,8 +28,17 @@ In cPanel, open **MySQL Databases**, create the database and user, then add the 
 
 ## 2) Upload the PHP site
 
-1. Upload the **contents** of `php-site/` to your website's document root (often `public_html`).
-2. Open `config.php` and fill in:
+Keep the two folders as siblings on your hosting account:
+
+```text
+your-account/
+├── public_html/       ← upload the contents of this folder here
+└── private_files/     ← upload here, outside public_html
+```
+
+1. Upload the **contents** of `public_html/` to your website's document root (usually cPanel's `public_html/`).
+2. Upload the **contents** of `private_files/` to a sibling folder named `private_files` outside `public_html`.
+3. Open `private_files/config.php` and fill in:
 
    ```php
    ms_define('MS_DB_DRIVER', 'mysql');
@@ -34,8 +48,8 @@ In cPanel, open **MySQL Databases**, create the database and user, then add the 
    ms_define('MS_DB_PASS', 'your_database_password');
    ```
 
-   Replace the database name, user and password with the full values from cPanel. Keep `MS_DB_DRIVER` as `mysql` on cPanel.
-3. Make sure the `assets/uploads/` folder can be written by PHP if you want to upload photos/scans from the admin panel.
+   Replace the database name, user and password with the full values from cPanel. Keep `MS_DB_DRIVER` as `mysql` on cPanel. For real credentials, prefer an ignored `private_files/config.local.php` or a server-only configuration rather than committing them.
+4. Make sure `public_html/assets/uploads/` can be written by PHP if you want to upload photos/scans from the admin panel. Keep `private_files/` outside the document root so it is not publicly accessible.
 
 ### Install the database
 
@@ -51,7 +65,7 @@ Choose one method:
 **Method B — phpMyAdmin**
 
 1. In cPanel open **phpMyAdmin** and select your database.
-2. Import **`php-site/schema.sql`**.
+2. Import **`private_files/schema.sql`**.
 3. Open `admin.php` and log in with PIN **1234**.
 4. Delete `install.php` after confirming the site works.
 
@@ -77,7 +91,7 @@ The panel provides:
 - **Legal Texts** — notice bar, disclaimer, privacy policy and footer note.
 - **Admin** — change the PIN and download an SQL data backup.
 
-Image fields accept a path or an uploaded **JPG, PNG, GIF or WebP** file. Staff photos can be uploaded multiple at once. Uploaded files are stored in `assets/uploads/`.
+Image fields accept a path or an uploaded **JPG, PNG, GIF or WebP** file. Staff photos can be uploaded multiple at once. Uploaded files are stored in `public_html/assets/uploads/`; keep sensitive documents in `private_files/` instead if they should not be publicly accessible.
 
 > Keep the admin URL private and use a strong, unique PIN. The PIN is stored only as a password hash in the database.
 
@@ -144,4 +158,4 @@ The repository also contains a static preview of the design. From the repository
 python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-That preview is not the cPanel/PHP production version. For the production site, upload `php-site/` as described above.
+That preview is not the cPanel/PHP production version. For the production site, upload `public_html/` and `private_files/` as described above.

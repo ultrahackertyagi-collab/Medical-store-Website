@@ -1,4 +1,2 @@
-config.local.php
-data/*.sqlite
 assets/uploads/*
 !assets/uploads/.gitkeep
