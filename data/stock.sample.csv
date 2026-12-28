@@ -1,27 +1,27 @@
 Name,Salt,Brand,Company,Pack,Category,MRP,Sell,Trade,Qty,Stock,Rx,Schedule
-Crocin Advance,Paracetamol 500 mg,Crocin,GSK,15 गोलियों की स्ट्रिप,बुखार और दर्द,34.5,32,25.6,45,in,no,
-Dolo 650,Paracetamol 650 mg,Dolo,Micro Labs,15 गोलियों की स्ट्रिप,बुखार और दर्द,38,35,27.8,60,in,no,
-Brufen 400,Ibuprofen 400 mg,Brufen,Abbott,15 गोलियों की स्ट्रिप,बुखार और दर्द,22.5,21,16.4,8,low,no,
-Volini Spray,Diclofenac spray,Volini,Sun Pharma,100 g का स्प्रे,बुखार और दर्द,295,280,225,12,in,no,
-Benadryl Cough Syrup,Diphenhydramine + Ammonium chloride,Benadryl,Johnson & Johnson,150 ml बोतल,सर्दी और खांसी,115,110,88,20,in,no,
-Cetriz 10 mg,Cetirizine 10 mg,Cetriz,Cipla,10 गोलियों की स्ट्रिप,सर्दी और खांसी,21,19,14.5,30,in,no,
-Vicks VapoRub,Menthol + Camphor + Tulsi,Vicks,Procter & Gamble,50 ml की जार,सर्दी और खांसी,165,158,128,18,in,no,
-Ascoril LS Syrup,Ambroxol + Levosalbutamol + Guaifenesin,Ascoril,Glenmark,100 ml बोतल,सर्दी और खांसी,130,124,98,6,low,no,
-Digene Gel (Mint),Magaldrate + Simethicone,Digene,Abbott,200 ml बोतल,पेट और पाचन,120,115,92,15,in,no,
-Gas-O-Fast,Simethicone 100 mg,Gas-O-Fast,Emami,10 सैचेट का पैक,पेट और पाचन,60,57,44,25,in,no,
-Electral ORS,Oral Rehydration Salts (WHO formula),Electral,FDC,21.8 g सैचेट,पेट और पाचन,22.5,21,16.8,50,in,no,
-Pantop 40,Pantoprazole 40 mg,Pantop,Aristo,15 गोलियों की स्ट्रिप,पेट और पाचन,145,138,109,22,in,yes,Rx
-Dettol Antiseptic Liquid,Chloroxylenol 4.8%,Dettol,Reckitt,125 ml बोतल,पहली मदद,72,69,54,24,in,no,
-स्टेराइल बैंडेज,Sterile cotton bandage,—,स्थानीय,10 cm × 4 m,पहली मदद,45,42,31,30,in,no,
-Burnol Cream,Aminacrine + Cetrimide,Burnol,ITC,30 g की ट्यूब,पहली मदद,110,105,82,0,out,no,
-Betadine 10% Ointment,Povidone-Iodine 10%,Betadine,Win-Medicare,20 g की ट्यूब,पहली मदद,98,93,73,14,in,no,
-एब्ज़ॉर्बेंट कॉटन,Absorbent cotton wool IP,—,स्थानीय,200 g का पैक,पहली मदद,55,52,39,26,in,no,
-डिजिटल थर्मामीटर,Digital thermometer,Dr. Morepen,Dr. Morepen,1 पीस,पहली मदद,199,189,145,9,in,no,
-Shelcal 500,Calcium + Vitamin D3,Shelcal,Torrent,15 गोलियों की स्ट्रिप,विटामिन और सप्लीमेंट,120,114,90,28,in,no,
-Limcee Vitamin C,Ascorbic Acid 500 mg,Limcee,Abbott,20 गोलियों की टिब्बल,विटामिन और सप्लीमेंट,35,33,25,40,in,no,
-Zincovit,Multivitamin + Zinc,Zincovit,Apex Labs,15 गोलियों की स्ट्रिप,विटामिन और सप्लीमेंट,135,128,101,7,low,no,
-Glycomet 500,Metformin 500 mg,Glycomet,USV,20 गोलियों की स्ट्रिप,मधुमेह और ब्लड प्रेशर,42,40,31,35,in,yes,Rx
-Telma 40,Telmisartan 40 mg,Telma,Glenmark,15 गोलियों की स्ट्रिप,मधुमेह और ब्लड प्रेशर,120,115,90,18,in,yes,Rx
-Ecosprin 75,Aspirin 75 mg,Ecosprin,USV,14 गोलियों की स्ट्रिप,मधुमेह और ब्लड प्रेशर,12,11,8.5,30,in,no,
-Azithral 500,Azithromycin 500 mg,Azithral,Alembic,5 गोलियों की स्ट्रिप,मधुमेह और ब्लड प्रेशर,95,90,70,5,low,yes,H1
-हिमालया नीम फेस वॉश,Neem + Turmeric,Himalaya,Himalaya Wellness,100 ml बोतल,त्वचा देखभाल,95,90,70,16,in,no,
+Crocin Advance,Paracetamol 500 mg,Crocin,GSK,Strip of 15 tablets,Fever & Pain,34.5,32,25.6,45,in,no,
+Dolo 650,Paracetamol 650 mg,Dolo,Micro Labs,Strip of 15 tablets,Fever & Pain,38,35,27.8,60,in,no,
+Brufen 400,Ibuprofen 400 mg,Brufen,Abbott,Strip of 15 tablets,Fever & Pain,22.5,21,16.4,8,low,no,
+Volini Spray,Diclofenac spray,Volini,Sun Pharma,100 g spray,Fever & Pain,295,280,225,12,in,no,
+Benadryl Cough Syrup,Diphenhydramine + Ammonium chloride,Benadryl,Johnson & Johnson,150 ml bottle,Cold & Cough,115,110,88,20,in,no,
+Cetriz 10 mg,Cetirizine 10 mg,Cetriz,Cipla,Strip of 10 tablets,Cold & Cough,21,19,14.5,30,in,no,
+Vicks VapoRub,Menthol + Camphor + Tulsi,Vicks,Procter & Gamble,50 ml jar,Cold & Cough,165,158,128,18,in,no,
+Ascoril LS Syrup,Ambroxol + Levosalbutamol + Guaifenesin,Ascoril,Glenmark,100 ml bottle,Cold & Cough,130,124,98,6,low,no,
+Digene Gel (Mint),Magaldrate + Simethicone,Digene,Abbott,200 ml bottle,Stomach & Digestion,120,115,92,15,in,no,
+Gas-O-Fast,Simethicone 100 mg,Gas-O-Fast,Emami,Pack of 10 sachets,Stomach & Digestion,60,57,44,25,in,no,
+Electral ORS,Oral Rehydration Salts (WHO formula),Electral,FDC,21.8 g sachet,Stomach & Digestion,22.5,21,16.8,50,in,no,
+Pantop 40,Pantoprazole 40 mg,Pantop,Aristo,Strip of 15 tablets,Stomach & Digestion,145,138,109,22,in,yes,Rx
+Dettol Antiseptic Liquid,Chloroxylenol 4.8%,Dettol,Reckitt,125 ml bottle,First Aid,72,69,54,24,in,no,
+Sterile Bandage,Sterile cotton bandage,—,Local,10 cm × 4 m,First Aid,45,42,31,30,in,no,
+Burnol Cream,Aminacrine + Cetrimide,Burnol,ITC,30 g tube,First Aid,110,105,82,0,out,no,
+Betadine 10% Ointment,Povidone-Iodine 10%,Betadine,Win-Medicare,20 g tube,First Aid,98,93,73,14,in,no,
+Absorbent Cotton,Absorbent cotton wool IP,—,Local,200 g pack,First Aid,55,52,39,26,in,no,
+Digital Thermometer,Digital thermometer,Dr. Morepen,Dr. Morepen,1 piece,First Aid,199,189,145,9,in,no,
+Shelcal 500,Calcium + Vitamin D3,Shelcal,Torrent,Strip of 15 tablets,Vitamins & Supplements,120,114,90,28,in,no,
+Limcee Vitamin C,Ascorbic Acid 500 mg,Limcee,Abbott,Pack of 20 chewable tablets,Vitamins & Supplements,35,33,25,40,in,no,
+Zincovit,Multivitamin + Zinc,Zincovit,Apex Labs,Strip of 15 tablets,Vitamins & Supplements,135,128,101,7,low,no,
+Glycomet 500,Metformin 500 mg,Glycomet,USV,Strip of 20 tablets,Diabetes & Blood Pressure,42,40,31,35,in,yes,Rx
+Telma 40,Telmisartan 40 mg,Telma,Glenmark,Strip of 15 tablets,Diabetes & Blood Pressure,120,115,90,18,in,yes,Rx
+Ecosprin 75,Aspirin 75 mg,Ecosprin,USV,Strip of 14 tablets,Diabetes & Blood Pressure,12,11,8.5,30,in,no,
+Azithral 500,Azithromycin 500 mg,Azithral,Alembic,Strip of 5 tablets,Diabetes & Blood Pressure,95,90,70,5,low,yes,H1
+Himalaya Neem Face Wash,Neem + Turmeric,Himalaya,Himalaya Wellness,100 ml bottle,Skin Care,95,90,70,16,in,no,

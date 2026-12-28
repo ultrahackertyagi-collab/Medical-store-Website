@@ -1,136 +1,142 @@
-# आगरा मेडिकल स्टोर — वेबसाइट (Medical Store Website)
+# Agra Medical Store — Website
 
-एक तैयार, मोबाइल-फ्रेंडली स्टैटिक वेबसाइट जिसमें दुकान की सारी ज़रूरी जानकारी है —
-दवाओं का स्टॉक और दाम, फार्मासिस्ट विवरण, ड्रग लाइसेंस, संपर्क/शिकायत, QR कोड और
-कानूनी अस्वीकरण। **बिल्ड करने की ज़रूरत नहीं** — कोई Node/npm install नहीं चाहिए,
-बस एक स्टैटिक होस्ट (या लोकल सर्वर) चाहिए।
+A ready-made, mobile-friendly static website for a medical store, with everything a
+store needs to go online: medicine stock & prices, pharmacist details, drug license,
+contact/grievance info, a counter QR code and legal disclaimers. **No build step** —
+no Node/npm install needed; any static host (or a small local server) works.
 
 ---
 
-## ✨ इसमें क्या-क्या है
+## What's included
 
-| आपकी ज़रूरत | कहाँ है |
+| Need | Where |
 |---|---|
-| दुकान का नाम, पता, फ़ोन, ईमेल | `assets/js/config.js` से हर जगह अपने-आप |
-| ड्रग लाइसेंस (खुदरा/थोक), वैधता, लाइसेंसधारी | "ड्रग लाइसेंस और लाइसेंसधारी" section |
-| रजिस्टर्ड फार्मासिस्ट — नाम, रजि. नं., ड्यूटी समय, फोटो | "रजिस्टर्ड फार्मासिस्ट" section |
-| दवाओं का स्टॉक + दाम (साप्ताहिक अपडेट) | `data/stock.json` (या CSV से, नीचे देखें) |
-| हस्पताल फार्मेसी के लिए क्रय/विक्रय मूल्य | `config.js` में `showPriceTransparency: true` करें |
-| शिकायत/संपर्क, आपातकाल, दुकान का समय | "संपर्क और समय" section |
-| काउंटर के लिए वेबसाइट का QR कोड | "QR कोड" section — अपने-आप बनता है, प्रिंट/PNG/SVG |
-| अस्वीकरण + गोपनीयता नीति | "अस्वीकरण और गोपनीयता" section |
-| खुला/बंद का बैज (भारतीय समय के अनुसार) | हीरो में — दुकान के समय से अपने-आप |
+| Store name, address, phone, email | From `assets/js/config.js` everywhere automatically |
+| Drug license (retail/wholesale), validity, licensee | "Drug License & Licensee" section |
+| Registered pharmacist — name, reg. no., duty hours, photo | "Registered Pharmacist" section |
+| Medicine stock + prices (weekly update) | `data/stock.json` (or CSV — see below) |
+| Hospital pharmacy: purchase vs selling price | Set `showPriceTransparency: true` in `config.js` |
+| Grievance/contact, emergency note, store hours | "Contact & Hours" section |
+| Website QR code for the counter | "QR Code" section — auto-generated, print/PNG/SVG |
+| Disclaimer + privacy policy | "Disclaimer & Privacy" section |
+| Open/closed badge (Indian Standard Time) | In the hero — based on store hours |
 
 ---
 
-## 🚀 लोकल चलाना (एक मिनट)
+## Run locally (1 minute)
 
 ```bash
 cd Medical-store-Website
 python3 -m http.server 8000
-# फिर ब्राउज़र में खोलें: http://localhost:8000
+# then open in the browser: http://localhost:8000
 ```
 
-(कोई भी स्टैटिक सर्वर चलेगा — `npx serve` भी। `file://` से सीधे खोलने पर स्टॉक लोड नहीं होगा,
-क्योंकि ब्राउज़र CSV/JSON fetch रोकता है — इसलिए छोटा सर्वर चलाएँ।)
+(Any static server works, e.g. `npx serve`. Opening via `file://` won't load the stock
+list, because browsers block JSON fetch — so run a small server.)
 
 ---
 
-## ✏️ 1) अपनी जानकारी भरें — `assets/js/config.js`
+## 1) Fill in your details — `assets/js/config.js`
 
-पूरी साइट की जानकारी **सिर्फ इसी एक फ़ाइल** से आती है। खोलकर नमूना मान साफ़ कर अपनी असली जानकारी भरें:
+All site content comes from **this one file**. Open it and replace the sample values:
 
-- दुकान का नाम, टैगलाइन, फ़ोन, व्हाट्सऐप, ईमेल, पता, Google Maps लिंक
-- लाइसेंसधारी/मालिक का नाम
-- खुदरा और थोक ड्रग लाइसेंस — नंबर और वैधता (थोक नहीं है तो `null` कर दें)
-- फार्मासिस्ट — नाम, रजि. नं., परिषद, ड्यूटी समय
-- दुकान का समय (`hours` — रविवार = 0 … शनिवार = 6)
-- शिकायत से संबंधित फ़ोन/ईमेल
+- Store name, tagline, phone, WhatsApp, email, address, Google Maps link
+- License holder / owner name
+- Retail & wholesale drug license — number and validity (set wholesale to `null` if you don't have one)
+- Pharmacist — name, registration number, council, duty hours
+- Store hours (`days`: Sunday = 0 … Saturday = 6)
+- Grievance phone/email
 
-## 📷 2) फोटो/स्कैन लगाएँ — `assets/img/`
+## 2) Add photos/scans — `assets/img/`
 
-| फ़ाइल | बदलें |
+| File | Replace with |
 |---|---|
-| `pharmacist-placeholder.svg` | फार्मासिस्ट की पासपोर्ट-साइज़ फोटो (जैसे `pharmacist.jpg`) — फिर `config.js` में `photo` का नाम बदलें |
-| `license-placeholder.svg` | ड्रग लाइसेंस की साफ़ स्कैन/फोटो — `config.js` में `licenseCopy` बदलें |
-| `logo.svg` | चाहें तो अपना लोगो |
+| `pharmacist-placeholder.svg` | Passport-size pharmacist photo (e.g. `pharmacist.jpg`) — then update `photo` in `config.js` |
+| `license-placeholder.svg` | Clear scan/photo of the drug license — then update `licenseCopy` in `config.js` |
+| `logo.svg` | Your own logo, if you want |
 
-## 📦 3) साप्ताहिक स्टॉक अपडेट — दो तरीके
+## 3) Weekly stock update — two ways
 
-### (अ) आसान: `data/stock.json` सीधे बदलें
-फ़ाइल खोलकर दवा, मूल्य (`mrp`, `sell`, `trade`), मात्रा (`qty`) और स्थिति (`stock`: `in` / `low` / `out`) बदलें।
-ऊपर `updated` की तारीख भी बदल दें — साइट पर "अंतिम अपडेट" वही दिखेगा।
+### (a) Easy: edit `data/stock.json` directly
+Change medicine, prices (`mrp`, `sell`, `trade`), quantity (`qty`) and status
+(`stock`: `in` / `low` / `out`). Also update the `updated` date — it shows as
+"Last updated" on the site.
 
-### (ब) बिलिंग सॉफ़्टवेयर की CSV से (बेहतर, हर हफ्ते)
-बिलिंग सॉफ़्टवेयर से CSV/Excel एक्सपोर्ट करें, फिर:
+### (b) From billing software CSV (recommended, weekly)
+Export the CSV/Excel from your billing software, then:
 
 ```bash
 node tools/update-stock.mjs data/stock.csv
-# → data/stock.json अपने-आप बन जाएगी, तारीख भी आज की होगी
+# → data/stock.json is regenerated, with today's date
 ```
 
-CSV में ये कॉलम चाहिए (हेडर किसी भी अक्षर-शैली में हो सकता है, अंग्रेज़ी या हिंदी):
+CSV columns (headers can be in any case; English or Hindi):
 
 ```
 Name, Salt, Brand, Company, Pack, Category, MRP, Sell, Trade, Qty, Stock, Rx, Schedule
 ```
 
-- सिर्फ `Name`, `MRP`, `Qty` भी काफी है — बाकी खाली छोड़ें
-- `Stock` में `in` / `low` / `out` (या `उपलब्ध` / `कम` / `उपलब्ध नहीं`) लिखें
-- अगर `Stock` कॉलम ही नहीं है, तो `Qty` से अपने-आप ठीक हो जाता है (>10 = उपलब्ध, 1–10 = कम, 0 = उपलब्ध नहीं)
-- `Rx` में `yes`/`no` (प्रिस्क्रिप्शन ज़रूरी है या नहीं), `Schedule` में `H` / `H1` आदि
-- नमूना CSV: `data/stock.sample.csv` — इसी से शुरुआत करें
+- Only `Name`, `MRP`, `Qty` are enough — leave the rest empty
+- `Stock`: `in` / `low` / `out` (or `उपलब्ध` / `कम` / `उपलब्ध नहीं`)
+- No Stock column? It's derived from `Qty` automatically (>10 = in stock, 1–10 = low, 0 = out)
+- `Rx`: `yes`/`no` (prescription required), `Schedule`: e.g. `H` / `H1`
+- Sample CSV: `data/stock.sample.csv` — start from it
 
-## 💰 4) हस्पताल फार्मेसी — मूल्य पारदर्शिता
+## 4) Hospital pharmacy — price transparency
 
-`config.js` में `showPriceTransparency: true` करें — तब अलग section **"क्रय मूल्य एवं विक्रय मूल्य"**
-दिखेगा जिसमें हर दवा का खरीद मूल्य (`trade`), बिक्री मूल्य (`sell`) और अंतर खुलकर दिखेगा।
-साधारण खुदरा दुकान के लिए `false` रखें।
+Set `showPriceTransparency: true` in `config.js` — a separate
+**"Purchase Price vs Selling Price"** section appears, showing each medicine's buy
+price (`trade`), sell price (`sell`) and the difference openly. Keep `false` for a
+normal retail store.
 
-## 📱 5) QR कोड — काउंटर के लिए
+## 5) QR code — for the counter
 
-QR section में साइट का QR **स्वतः बनता है** — जो URL पर साइट चल रही है, वही उसमें बँटता है।
-लगाने के बाद डोमेन बदलने पर QR भी अपने-आप नए डोमेन का हो जाएगा।
+The QR code in the QR section is **generated automatically** — it encodes whatever
+URL the site is running on. When you host it on your domain, the QR becomes that
+domain automatically; nothing else to change.
 
-- **प्रिंट करें** — केवल QR कार्ड प्रिंट होगा (काउंटर/खिड़की के लिए)
-- **PNG डाउनलोड** — मोबाइल व्हाट्सऐप/स्टोरी के लिए
-- **SVG डाउनलोड** — बड़ा प्रिंट/बोर्ड बनवाने के लिए (हमेशा तीखा)
-
----
-
-## ☁️ डिप्लॉय (लाइव करना) — SSL मुफ़्त
-
-यह सिर्फ स्टैटिक फ़ाइलें हैं, कोई सर्वर-कोड नहीं — कहीं भी लगा सकते हैं:
-
-**GitHub Pages (मुफ़्त):** यही repo GitHub पर है → Settings → Pages → branch `main` चुनें → कुछ ही मिनट में
-`https://<user>.github.io/<repo>/` लाइव + HTTPS मुफ़्त।
-
-**Netlify / Vercel / Cloudflare Pages (मुफ़्त):** repo कनेक्ट करें, build command खाली, आउटपुट फ़ोल्डर `.` (root)।
-SSL स्वतः।
-
-**अपना डोमेन (जैसे `agramedical.com`):** होस्ट की सेटिंग में Custom Domain जोड़ें, डोमेन के DNS में दिए रिकॉर्ड लगाएँ।
-SSL स्वतः लग जाएगा। लागत ~₹600–900/साल (डोमेन की)।
-
-> QR कोड पहले से बना हुआ नहीं है — यह हमेशा मौजूदा URL से बनता है, इसलिए प्रीव्यू/लोकल पर कुछ भी
-> बदलने की ज़रूरत नहीं; लाइव होते ही QR आपके डोमेन का बन जाएगा।
+- **Print** — only the QR card prints (for the counter/shop window)
+- **Download PNG** — for mobile/WhatsApp status
+- **Download SVG** — for large prints/boards (always sharp)
 
 ---
 
-## 📋 दस्तावेज़ चेकलिस्ट (लाइव करने से पहले तैयार रखें)
+## Deploy (go live) — SSL is free
 
-- [ ] ड्रग लाइसेंस की साफ़ स्कैन/फोटो (खुदरा/थोक) — वैधता तारीख सहित
-- [ ] फार्मासिस्ट का रजिस्ट्रेशन सर्टिफिकेट + पासपोर्ट-साइज़ फोटो
-- [ ] मालिक/लाइसेंसधारी की तस्वीर (वैकल्पिक)
-- [ ] बिलिंग सॉफ़्टवेयर की CSV/Excel स्टॉक शीट — हफ्ते में बार-बार अपडेट के लिए
-- [ ] डोमेन नाम + होस्टिंग (SSL/HTTPS होस्ट पर मुफ़्त)
-- [ ] दुकान का Google Maps पिन ठीक से सेट (ग्राहक आसानी से पहुँचें)
+These are plain static files, no server code — host anywhere:
+
+**GitHub Pages (free):** this repo is on GitHub → Settings → Pages → select the branch →
+live in a few minutes at `https://<user>.github.io/<repo>/` with free HTTPS.
+
+**Netlify / Vercel / Cloudflare Pages (free):** connect the repo, leave the build
+command empty, output folder `.` (root). SSL automatic.
+
+**Your own domain (e.g. `agramedical.com`):** add the custom domain in the host's
+settings and set the DNS records they give you. SSL is issued automatically.
+Cost: about ₹600–900/year for the domain.
+
+> The QR code is not pre-generated — it always builds from the current URL, so there's
+> nothing to redo on preview/local; once live it automatically becomes your domain.
 
 ---
 
-## 🛠 तकनीकी टिप्पणियाँ
+## Documents checklist (keep ready before going live)
 
-- **बिल्ड/डिपेंडेंसी शून्य** — शुद्ध HTML/CSS/JS; QR जनरेटर भी कोड में ही है (इंटरनेट बंद भी चलेगा)
-- **डेटा-चालित** — ज़्यादातर बदलाव `config.js` और `data/stock.json` में, कोड नहीं छुनते हुए
-- **मोबाइल-फर्स्ट** — QR से आने वाले ग्राहक मोबाइल पर हैं, इसी हिसाब से डिज़ाइन
-- **गोपनीयता** — साइट पर कोई फ़ॉर्म/डेटा कलेक्शन नहीं; संपर्क केवल कॉल/व्हाट्सऐप/ईमेल का लिंक
-- लाइव पर स्टॉक ताज़ा दिखाने के लिए हर हफ्ते CSV से `data/stock.json` रीजेनरेट करके पुश करें
+- [ ] Clear scan/photo of the drug license (retail/wholesale) with validity date
+- [ ] Pharmacist's registration certificate + passport-size photo
+- [ ] Owner/licensee photo (optional)
+- [ ] Billing software CSV/Excel stock sheet — for weekly updates
+- [ ] Domain name + hosting (SSL/HTTPS is free on the host)
+- [ ] Google Maps pin of the store set correctly (so customers can reach you)
+
+---
+
+## Technical notes
+
+- **Zero build / zero dependencies** — plain HTML/CSS/JS; the QR generator is bundled
+  (works even offline)
+- **Data-driven** — most changes happen in `config.js` and `data/stock.json` without
+  touching code
+- **Mobile-first** — most customers will open it on a phone after scanning the QR
+- **Privacy** — no forms/data collection on the site; contact is only call/WhatsApp/email links
+- To keep stock fresh, regenerate `data/stock.json` from CSV every week and push

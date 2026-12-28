@@ -11,7 +11,7 @@
     <rect x="12" y="0" width="40" height="50" rx="4"/>
     <path d="M20 12h24M20 22h24M20 32h16"/>
   </g>
-  <text x="300" y="238" text-anchor="middle" font-size="24" font-weight="700" fill="#07513a">ड्रग लाइसेंस की स्कैन / फोटो</text>
-  <text x="300" y="272" text-anchor="middle" font-size="18" fill="#55707c">यहाँ लाइसेंस की फोटो लगाएँ</text>
-  <text x="300" y="304" text-anchor="middle" font-size="15" fill="#55707c">साफ़ स्कैन रखें — ग्राहक भी देख सकता है</text>
+  <text x="300" y="238" text-anchor="middle" font-size="24" font-weight="700" fill="#07513a">Drug License Scan / Photo</text>
+  <text x="300" y="272" text-anchor="middle" font-size="18" fill="#55707c">Put the license photo here</text>
+  <text x="300" y="304" text-anchor="middle" font-size="15" fill="#55707c">Keep a clear scan — customers can also view it</text>
 </svg>

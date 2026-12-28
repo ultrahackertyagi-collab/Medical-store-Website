@@ -1,13 +1,13 @@
 /* ============================================================
-   आगरा मेडिकल स्टोर — मुख्य स्क्रिप्ट
-   सारी जानकारी assets/js/config.js और data/stock.json से आती है
+   Agra Medical Store — main script
+   All content comes from assets/js/config.js and data/stock.json
    ============================================================ */
 (function () {
   'use strict';
 
   var CFG = window.STORE_CONFIG;
 
-  /* ---------- छोटे सहायक ---------- */
+  /* ---------- small helpers ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -21,7 +21,7 @@
   function fmtDate(iso) {
     var d = new Date(iso);
     if (isNaN(d)) return esc(iso || '');
-    return d.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   function byId(id) { return document.getElementById(id); }
@@ -37,9 +37,9 @@
     doc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'
   };
 
-  var DAY_NAMES = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+  var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-  /* ---------- भारतीय समय (IST) में खुला/बंद ---------- */
+  /* ---------- open / closed (Indian Standard Time) ---------- */
   function istNow() {
     var parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Kolkata', hourCycle: 'h23',
@@ -65,10 +65,10 @@
       if (h.days.indexOf(now.day) !== -1) {
         var o = toMin(h.open), c = toMin(h.close);
         if (now.minutes >= o && now.minutes < c) {
-          return { open: true, text: 'अभी खुला है · बंद होगा ' + h.close + ' बजे' };
+          return { open: true, text: 'Open now · closes ' + h.close };
         }
         if (now.minutes < o) {
-          return { open: false, text: 'अभी बंद है · आज ' + h.open + ' बजे खुलेगा' };
+          return { open: false, text: 'Closed now · opens today at ' + h.open };
         }
       }
     }
@@ -76,14 +76,14 @@
       var day = (now.day + d) % 7;
       for (var j = 0; j < CFG.hours.length; j++) {
         if (CFG.hours[j].days.indexOf(day) !== -1) {
-          return { open: false, text: 'अभी बंद है · ' + DAY_NAMES[day] + ' ' + CFG.hours[j].open + ' बजे खुलेगा' };
+          return { open: false, text: 'Closed now · opens ' + DAY_NAMES[day] + ' at ' + CFG.hours[j].open };
         }
       }
     }
-    return { open: false, text: 'अभी बंद है' };
+    return { open: false, text: 'Closed now' };
   }
 
-  /* दिनों के समूह का संक्षिप्त नाम: [1,2,3,4,5,6] → "सोमवार – शनिवार" */
+  /* compact label for a group of days: [1..6] → "Monday – Saturday" */
   function dayLabel(days) {
     var sorted = days.slice().sort(function (a, b) { return a - b; });
     var ranges = [], start = sorted[0], prev = sorted[0];
@@ -98,10 +98,10 @@
     return ranges.join(', ');
   }
 
-  /* ---------- स्थिर जानकारी रेंडर करें ---------- */
+  /* ---------- render store details ---------- */
   function renderStore() {
     byId('brand-name').textContent = CFG.name;
-    byId('brand-sub').textContent = CFG.nameEn;
+    byId('brand-sub').textContent = CFG.subtitle || CFG.name;
     byId('hero-name').textContent = CFG.name;
     byId('hero-tagline').textContent = CFG.tagline;
     byId('hero-address').innerHTML = ICONS.pin + ' <span>' + esc(CFG.address) + '</span>';
@@ -111,32 +111,34 @@
     }).join(' · ');
     byId('hero-hours').innerHTML = ICONS.clock + ' <span>' + esc(hoursText) + '</span>';
 
-    /* खुला/बंद बैज */
+    /* open/closed badge */
     var st = openStatus();
     var badge = byId('open-badge');
     badge.className = 'open-badge' + (st.open ? '' : ' closed');
     badge.innerHTML = '<span class="dot"></span>' + esc(st.text);
 
-    /* लिंक बटन */
-    byId('header-call').href = 'tel:' + CFG.phone.replace(/[^+\d]/g, '');
-    byId('hero-call').href = 'tel:' + CFG.phone.replace(/[^+\d]/g, '');
-    byId('hero-wa').href = 'https://wa.me/' + CFG.whatsapp.replace(/\D/g, '');
+    /* link buttons */
+    var tel = 'tel:' + CFG.phone.replace(/[^+\d]/g, '');
+    var wa = 'https://wa.me/' + CFG.whatsapp.replace(/\D/g, '');
+    byId('header-call').href = tel;
+    byId('hero-call').href = tel;
+    byId('hero-wa').href = wa;
     byId('hero-map').href = CFG.mapsUrl;
 
-    /* विश्वास चिप्स */
+    /* trust chips */
     var chips = [
-      { ico: 'shield', text: 'रजिस्टर्ड फार्मासिस्ट उपस्थित — ' + CFG.pharmacist.name },
-      { ico: 'doc', text: 'ड्रग लाइसेंस: ' + (CFG.licenses.retail ? CFG.licenses.retail.no : '—') }
+      { ico: 'shield', text: 'Registered Pharmacist on duty — ' + CFG.pharmacist.name },
+      { ico: 'doc', text: 'Drug License: ' + (CFG.licenses.retail ? CFG.licenses.retail.no : '—') }
     ];
     byId('trust-chips').innerHTML = chips.map(function (c) {
       return '<li>' + ICONS[c.ico] + '<span>' + esc(c.text) + '</span></li>';
     }).join('');
 
-    /* संपर्क कार्ड */
+    /* contact cards */
     byId('contact-cards').innerHTML = [
-      { ico: 'phone', lbl: 'फ़ोन', val: CFG.phone, sub: 'दवा की उपलब्धता पूछने के लिए कॉल करें', href: 'tel:' + CFG.phone.replace(/[^+\d]/g, '') },
-      { ico: 'chat', lbl: 'व्हाट्सऐप', val: CFG.phone, sub: 'स्टॉक और दाम की जानकारी आसानी से', href: 'https://wa.me/' + CFG.whatsapp.replace(/\D/g, '') },
-      { ico: 'mail', lbl: 'ईमेल', val: CFG.email, sub: 'प्रिस्क्रिप्शन भेजने और पूछताछ के लिए', href: 'mailto:' + CFG.email }
+      { ico: 'phone', lbl: 'Phone', val: CFG.phone, sub: 'Call to check medicine availability', href: tel },
+      { ico: 'chat', lbl: 'WhatsApp', val: CFG.phone, sub: 'Easy stock & price enquiries', href: wa },
+      { ico: 'mail', lbl: 'Email', val: CFG.email, sub: 'For prescriptions and enquiries', href: 'mailto:' + CFG.email }
     ].map(function (c) {
       return '<a class="contact-card" href="' + esc(c.href) + '">' +
         '<span class="ico">' + ICONS[c.ico] + '</span>' +
@@ -145,73 +147,73 @@
         '<span class="sub">' + esc(c.sub) + '</span></a>';
     }).join('');
 
-    /* समय तालिका */
+    /* hours table */
     var now = istNow();
     byId('hours-table').innerHTML = CFG.hours.map(function (h) {
       var isToday = h.days.indexOf(now.day) !== -1;
-      return '<tr' + (isToday ? ' class="today"' : '') + '><td>' + esc(dayLabel(h.days)) + (isToday ? ' (आज)' : '') +
+      return '<tr' + (isToday ? ' class="today"' : '') + '><td>' + esc(dayLabel(h.days)) + (isToday ? ' (Today)' : '') +
         '</td><td>' + esc(h.open) + ' – ' + esc(h.close) + '</td></tr>';
     }).join('');
     byId('emergency-note').textContent = CFG.emergencyNote;
 
-    /* शिकायत */
+    /* grievance */
     byId('grievance-card').innerHTML =
-      '<h3>शिकायत / सुझाव (Grievance)</h3>' +
-      '<p>फ़ोन: <a href="tel:' + esc(CFG.grievance.phone.replace(/[^+\d]/g, '')) + '">' + esc(CFG.grievance.phone) + '</a> · ' +
-      'ईमेल: <a href="mailto:' + esc(CFG.grievance.email) + '">' + esc(CFG.grievance.email) + '</a></p>' +
+      '<h3>Grievance / Feedback</h3>' +
+      '<p>Phone: <a href="tel:' + esc(CFG.grievance.phone.replace(/[^+\d]/g, '')) + '">' + esc(CFG.grievance.phone) + '</a> · ' +
+      'Email: <a href="mailto:' + esc(CFG.grievance.email) + '">' + esc(CFG.grievance.email) + '</a></p>' +
       '<p class="fine-print">' + esc(CFG.grievance.note) + '</p>';
 
-    /* फार्मासिस्ट */
+    /* pharmacist */
     byId('pharmacist-card').innerHTML =
-      '<img class="pharmacist-photo" src="' + esc(CFG.pharmacist.photo) + '" alt="' + esc(CFG.pharmacist.name) + ' — रजिस्टर्ड फार्मासिस्ट की फोटो">' +
+      '<img class="pharmacist-photo" src="' + esc(CFG.pharmacist.photo) + '" alt="' + esc(CFG.pharmacist.name) + ' — registered pharmacist photo">' +
       '<div class="pharmacist-info">' +
       '<h3>' + esc(CFG.pharmacist.name) + '</h3>' +
-      '<div class="info-row">' + ICONS.cert + '<span><span class="lbl">रजिस्टर्ड फार्मासिस्ट</span><br>रजि. नं. ' + esc(CFG.pharmacist.regNo) + ' · ' + esc(CFG.pharmacist.council) + '</span></div>' +
-      '<div class="info-row">' + ICONS.clock + '<span><span class="lbl">ड्यूटी का समय:</span> ' + esc(CFG.pharmacist.duty) + '</span></div>' +
-      '<div class="info-row">' + ICONS.shield + '<span class="lbl">भारतीय फार्मेसी अधिनियम के तहत हर बिक्री की जाँच करते हैं।</span></div>' +
+      '<div class="info-row">' + ICONS.cert + '<span><span class="lbl">Registered Pharmacist</span><br>Reg. No. ' + esc(CFG.pharmacist.regNo) + ' · ' + esc(CFG.pharmacist.council) + '</span></div>' +
+      '<div class="info-row">' + ICONS.clock + '<span><span class="lbl">Duty hours:</span> ' + esc(CFG.pharmacist.duty) + '</span></div>' +
+      '<div class="info-row">' + ICONS.shield + '<span class="lbl">Checks every sale as required under the Pharmacy Act, 1948.</span></div>' +
       '</div>';
 
-    /* लाइसेंस */
+    /* license */
     var lic = CFG.licenses;
     var rows = [];
     if (lic.retail) {
-      rows.push(['खुदरा ड्रग लाइसेंस (Retail)', lic.retail.no + ' · वैधता: ' + fmtDate(lic.retail.validTill)]);
+      rows.push(['Retail Drug License', lic.retail.no + ' · Valid till: ' + fmtDate(lic.retail.validTill)]);
     }
     if (lic.wholesale) {
-      rows.push(['थोक ड्रग लाइसेंस (Wholesale)', lic.wholesale.no + ' · वैधता: ' + fmtDate(lic.wholesale.validTill)]);
+      rows.push(['Wholesale Drug License', lic.wholesale.no + ' · Valid till: ' + fmtDate(lic.wholesale.validTill)]);
     }
-    rows.push(['लाइसेंसधारी / मालिक', CFG.proprietor]);
-    rows.push(['जारी करने वाला प्राधिकरण', CFG.licenseIssuedBy]);
+    rows.push(['Licensee / Owner', CFG.proprietor]);
+    rows.push(['Issuing Authority', CFG.licenseIssuedBy]);
     byId('license-card').innerHTML =
-      '<h3>ड्रग लाइसेंस विवरण</h3>' +
+      '<h3>Drug License Details</h3>' +
       '<dl class="kv">' + rows.map(function (r) {
         return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>';
       }).join('') + '</dl>';
     byId('license-img').src = CFG.licenseCopy;
 
-    /* फुटर */
+    /* footer */
     var licLines = [];
-    if (lic.retail) licLines.push('खुदरा ड्रग लाइसेंस: ' + lic.retail.no);
-    if (lic.wholesale) licLines.push('थोक ड्रग लाइसेंस: ' + lic.wholesale.no);
+    if (lic.retail) licLines.push('Retail Drug License: ' + lic.retail.no);
+    if (lic.wholesale) licLines.push('Wholesale Drug License: ' + lic.wholesale.no);
     byId('footer').innerHTML =
       '<div class="container">' +
       '<div class="footer-grid">' +
       '<div><h3>' + esc(CFG.name) + '</h3><p>' + esc(CFG.address) + '</p>' +
-      '<p>फ़ोन: <a href="tel:' + esc(CFG.phone.replace(/[^+\d]/g, '')) + '">' + esc(CFG.phone) + '</a> · <a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + '</a></p></div>' +
-      '<div><h3>लाइसेंस</h3><p>' + licLines.map(esc).join('<br>') + '</p><p>लाइसेंसधारी: ' + esc(CFG.proprietor) + '</p></div>' +
-      '<div><h3>फार्मासिस्ट</h3><p>' + esc(CFG.pharmacist.name) + '</p><p>रजि. नं. ' + esc(CFG.pharmacist.regNo) + '</p></div>' +
+      '<p>Phone: <a href="' + esc(tel) + '">' + esc(CFG.phone) + '</a> · <a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + '</a></p></div>' +
+      '<div><h3>License</h3><p>' + licLines.map(esc).join('<br>') + '</p><p>Licensee: ' + esc(CFG.proprietor) + '</p></div>' +
+      '<div><h3>Pharmacist</h3><p>' + esc(CFG.pharmacist.name) + '</p><p>Reg. No. ' + esc(CFG.pharmacist.regNo) + '</p></div>' +
       '</div>' +
-      '<div class="footer-bottom">© ' + new Date().getFullYear() + ' ' + esc(CFG.name) + ' — यह वेबसाइट केवल सूचना के लिए है। ऑनलाइन स्टॉक सांकेतिक है; Rx दवाएँ प्रिस्क्रिप्शन के बिना नहीं दी जाएँगी।</div>' +
+      '<div class="footer-bottom">© ' + new Date().getFullYear() + ' ' + esc(CFG.name) + ' — This website is for information only. Online stock is indicative; Rx medicines are not sold without a prescription.</div>' +
       '</div>';
   }
 
-  /* ---------- स्टॉक ---------- */
+  /* ---------- stock ---------- */
   var state = { items: [], cats: [], cat: '__all__', q: '', inStockOnly: false };
 
   function stockBadge(it) {
-    if (it.stock === 'in') return '<span class="stock-badge stock-in">उपलब्ध</span>';
-    if (it.stock === 'low') return '<span class="stock-badge stock-low">कम स्टॉक</span>';
-    return '<span class="stock-badge stock-out">उपलब्ध नहीं</span>';
+    if (it.stock === 'in') return '<span class="stock-badge stock-in">In stock</span>';
+    if (it.stock === 'low') return '<span class="stock-badge stock-low">Low stock</span>';
+    return '<span class="stock-badge stock-out">Out of stock</span>';
   }
 
   function renderStock() {
@@ -225,8 +227,8 @@
     });
 
     byId('stock-meta').textContent = state.updatedText
-      ? state.updatedText + ' · दिख रही हैं: ' + list.length + ' / ' + state.items.length
-      : 'दिख रही हैं: ' + list.length + ' / ' + state.items.length;
+      ? state.updatedText + ' · Showing: ' + list.length + ' / ' + state.items.length
+      : 'Showing: ' + list.length + ' / ' + state.items.length;
 
     if (!list.length) {
       grid.innerHTML = '';
@@ -247,13 +249,13 @@
         priceHtml = '<span class="price">' + fmt(sell) + '</span>';
         if (mrp > sell) {
           priceHtml += '<span class="mrp">' + fmt(mrp) + '</span>' +
-            '<span class="save">' + fmt(mrp - sell) + ' कम</span>';
+            '<span class="save">Save ' + fmt(mrp - sell) + '</span>';
         }
       } else if (mrp > 0) {
         priceHtml = '<span class="price">' + fmt(mrp) + '</span>';
       }
 
-      var qty = (it.qty != null && it.qty !== '') ? '<span class="qty">शेष: ' + esc(it.qty) + '</span>' : '';
+      var qty = (it.qty != null && it.qty !== '') ? '<span class="qty">Left: ' + esc(it.qty) + '</span>' : '';
 
       return '<article class="med-card' + (it.stock === 'out' ? ' out' : '') + '">' +
         '<div class="med-top"><h3>' + esc(it.name) + '</h3>' + badges + '</div>' +
@@ -271,10 +273,10 @@
       if (it.category && state.cats.indexOf(it.category) === -1) state.cats.push(it.category);
     });
     var box = byId('cat-chips');
-    var all = ['सभी'].concat(state.cats);
+    var all = ['All'].concat(state.cats);
     box.innerHTML = all.map(function (c) {
-      var on = (c === 'सभी' && state.cat === '__all__') || c === state.cat;
-      return '<button type="button" class="chip" data-cat="' + esc(c === 'सभी' ? '__all__' : c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
+      var on = (c === 'All' && state.cat === '__all__') || c === state.cat;
+      return '<button type="button" class="chip" data-cat="' + esc(c === 'All' ? '__all__' : c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
     }).join('');
     Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (btn) {
       btn.addEventListener('click', function () {
@@ -288,7 +290,7 @@
   function renderTransparency() {
     var rows = state.items
       .filter(function (it) { return Number(it.trade) > 0; })
-      .sort(function (a, b) { return a.name.localeCompare(b.name, 'hi'); });
+      .sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
 
     var tbody = byId('price-tbody');
     var totalTrade = 0, totalSell = 0;
@@ -301,7 +303,7 @@
         '<td class="num">' + fmt(sell - trade) + '</td></tr>';
     }).join('');
     byId('price-tfoot').innerHTML =
-      '<tr><td>कुल (दिखाई गई दवाएँ)</td><td class="num">' + fmt(totalTrade) + '</td>' +
+      '<tr><td>Total (shown)</td><td class="num">' + fmt(totalTrade) + '</td>' +
       '<td class="num">' + fmt(totalSell) + '</td><td class="num">' + fmt(totalSell - totalTrade) + '</td></tr>';
   }
 
@@ -311,7 +313,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         state.items = (data.items || []).slice();
-        state.updatedText = data.updated ? 'अंतिम अपडेट: ' + fmtDate(data.updated) : '';
+        state.updatedText = data.updated ? 'Last updated: ' + fmtDate(data.updated) : '';
         buildChips();
         renderStock();
         if (CFG.showPriceTransparency) {
@@ -320,11 +322,11 @@
         }
       })
       .catch(function () {
-        meta.textContent = 'स्टॉक सूची लोड नहीं हो सकी — data/stock.json जाँचें (लोकल सर्वर चलाएँ)।';
+        meta.textContent = 'Could not load the stock list — check data/stock.json (run a local server).';
       });
   }
 
-  /* ---------- QR कोड ---------- */
+  /* ---------- QR code ---------- */
   function currentUrl() {
     return location.origin + location.pathname;
   }
@@ -379,7 +381,7 @@
     });
   }
 
-  /* ---------- शुरुआत ---------- */
+  /* ---------- init ---------- */
   renderStore();
   loadStock();
   setupQR();

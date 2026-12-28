@@ -10,7 +10,7 @@
   <circle cx="160" cy="140" r="62" fill="#ffffff" stroke="#0b6e4f" stroke-width="2.5"/>
   <circle cx="160" cy="118" r="24" fill="#9ec9b8"/>
   <path d="M116 176c6-26 24-40 44-40s38 14 44 40l4 26H112l4-26z" fill="#9ec9b8"/>
-  <text x="160" y="252" text-anchor="middle" font-size="19" font-weight="700" fill="#07513a">फार्मासिस्ट की फोटो</text>
-  <text x="160" y="278" text-anchor="middle" font-size="15" fill="#55707c">यहाँ अपनी फोटो लगाएँ</text>
-  <text x="160" y="304" text-anchor="middle" font-size="13" fill="#55707c">पासपोर्ट साइज़ — दुकान के फ्रेम में भी लगे</text>
+  <text x="160" y="252" text-anchor="middle" font-size="20" font-weight="700" fill="#07513a">Pharmacist Photo</text>
+  <text x="160" y="278" text-anchor="middle" font-size="15" fill="#55707c">Put your photo here</text>
+  <text x="160" y="304" text-anchor="middle" font-size="13" fill="#55707c">Passport size — also fits the store frame</text>
 </svg>
